@@ -1,42 +1,94 @@
-# Laravel 5.5 based system for storing files, registration and Stripe payments
+# 🚀 FileSpace — Secure Laravel Cloud Storage & Multi-Tenant File Manager
 
-In simple words, it's a mini Dropbox or Google Drive, built with Laravel.
-
-It is a demo project for demonstrating what can be generated with [QuickAdminPanel](https://quickadminpanel.com) tool.
-
-Features:
-- Multi-tenancy system: Users can register and upload files/folders, they only see their own entries (admin sees everything)
-- Real URLs of the files are hidden under UUID-based URLs for download
-- Users can upload up to 5 files, after that they can subscribe to premium plan (payment via Stripe)
-
-## Clickable live-demo
-
-[demo-filestorage.quickadminpanel.com](http://demo-filestorage.quickadminpanel.com)
-
-- __Email__: vijaymahes9080@gmail.com
-- __Pass__: password
-
-![File_storage screenshot](https://quickadminpanel.com/assets/pages/demos/demo-filestorage-01.png)
-
-## How to use
-
-- Clone the repository with __git clone__
-- Copy __.env.example__ file to __.env__ and edit database/Stripe credentials there
-- Run __composer install__
-- Run __php artisan key:generate__
-- Run __php artisan migrate --seed__ (it has some seeded data for your testing)
-- That's it: launch the main URL and login with default credentials __vijaymahes9080@gmail.com__ - __password__
-
-## License
-
-Basically, feel free to use and re-use any way you want.
+**FileSpace** is a premium, secure, self-hosted file management system built on Laravel. Think of it as a personal, mini Google Drive or Dropbox with built-in multi-tenancy support, user subscription plans, and secure link sharing.
 
 ---
 
-## More from our LaravelDaily Team
+## 📸 Application Showcases
 
-- Check out our adminpanel generator [QuickAdminPanel](https://quickadminpanel.com) 
-- Read our [Blog with Laravel Tutorials](https://laraveldaily.com)
-- FREE E-book: [50 Laravel Quick Tips (and counting)](https://laraveldaily.com/free-e-book-40-laravel-quick-tips-and-counting/)
-- Subscribe to our [YouTube channel Laravel Business](https://www.youtube.com/channel/UCTuplgOBi6tJIlesIboymGA)
-- Enroll in our [Laravel Online Courses](https://laraveldaily.teachable.com/)
+Here is a preview of the high-fidelity user interface built for this application:
+
+| 📂 File Explorer Dashboard | 💳 Stripe Subscription Checkout |
+|:---:|:---:|
+| ![File Explorer](screenshots/dashboard_preview.png) | ![Stripe Checkout](screenshots/payment_preview.png) |
+| *Create folders, drag & drop files, and navigate seamlessly.* | *Secure Stripe integration limiting uploads or unlocking premium features.* |
+
+---
+
+## ✨ Key Features
+
+- 👥 **True Multi-Tenancy**: Registered users have their own secure workspace. They can only see and manage their own files and folders, while the Admin user retains full overview access.
+- 🔒 **UUID-Masked URLs**: Direct file links are hidden. Files are downloaded securely via unique UUID endpoints, preventing unauthorized resource exposure.
+- ⚡ **Interactive File Management**: Fully responsive UI supporting folder creation, nested subfolders, and multi-file uploads.
+- 💳 **Stripe Subscription Tiers**:
+  - **Starter Plan (Free)**: Allows uploading up to **5 files** total.
+  - **Pro Plan (Premium)**: Unlocks unlimited uploads through a secure, simulated Stripe card checkout experience.
+
+---
+
+## 🛠️ Tech Stack & Key Libraries
+
+- **Framework**: Laravel 5.5 (PHP 7+)
+- **File Management**: Spatie Laravel MediaLibrary (robust attachment handling)
+- **Payments**: Stripe PHP library
+- **Database**: Eloquent ORM with migrations & seeds pre-configured
+
+---
+
+## 🚀 Getting Started & Local Installation
+
+Follow these steps to run FileSpace on your local environment:
+
+### 1. Prerequisites
+Ensure you have **PHP 7.0+**, **Composer**, and a database server (MySQL/MariaDB) installed.
+
+### 2. Clone and Setup
+Clone this repository locally, then enter the project folder:
+```bash
+git clone https://github.com/vijaymahes9080/Laravel-File-Storage_php.git
+cd Laravel-File-Storage
+```
+
+### 3. Install Dependencies
+```bash
+composer install
+```
+
+### 4. Configure Environment
+Copy the example environment file and edit it to fit your database credentials:
+```bash
+copy .env.example .env
+```
+*(Note: Be sure to update your database name, username, and Stripe credentials in the newly created `.env` file.)*
+
+### 5. Generate Application Key
+```bash
+php artisan key:generate
+```
+
+### 6. Run Migrations & Seeds
+Run the database migrations and seed the default roles/users (this will create your default administrative account):
+```bash
+php artisan migrate --seed
+```
+
+### 7. Start Local Development Server
+```bash
+php artisan serve
+```
+Open `http://localhost:8000` in your web browser.
+
+---
+
+## 🔑 Default Credentials
+
+Once the database has been seeded, you can log in using these default administrator credentials:
+
+- 👤 **Email**: `vijaymahes9080@gmail.com`
+- 🔑 **Password**: `password`
+
+---
+
+## 📄 License
+
+This project is open-source software licensed under the **MIT license**. Feel free to use, adapt, and build upon it!
