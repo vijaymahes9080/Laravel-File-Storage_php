@@ -13,7 +13,7 @@ Features:
 
 [demo-filestorage.quickadminpanel.com](http://demo-filestorage.quickadminpanel.com)
 
-- __Email__: admin@admin.com
+- __Email__: vijaymahes9080@gmail.com
 - __Pass__: password
 
 ![File_storage screenshot](https://quickadminpanel.com/assets/pages/demos/demo-filestorage-01.png)
@@ -25,7 +25,7 @@ Features:
 - Run __composer install__
 - Run __php artisan key:generate__
 - Run __php artisan migrate --seed__ (it has some seeded data for your testing)
-- That's it: launch the main URL and login with default credentials __admin@admin.com__ - __password__
+- That's it: launch the main URL and login with default credentials __vijaymahes9080@gmail.com__ - __password__
 
 ## License
 
